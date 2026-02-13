@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="it" xmlns:th="https://www.thymeleaf.org">
+<head>
+    <title>Estrazione Attivita Semplificata</title>
+    <style>
+
+	html * {
+   		background-color: white;
+	}
+
+	@page{
+	    @bottom-left {
+	        content: element(footer);
+	        vertical-align: top;
+	        padding-top: 10px;
+	    }
+
+	    @top-right {
+	        content: element(header);
+	        vertical-align: bottom;
+	        padding-bottom: 10px;
+	    }
+
+	    size: A4 portrait;
+	    margin-top:2.4cm;
+	    margin-left:1.5cm;
+	    margin-right:1.5cm;
+	    margin-bottom:2.4cm;
+	}
+
+	div.header {
+	    display: block;
+	    position: running(header);
+	    border-bottom: 1px solid black;
+
+	    text-align: center;
+	    font-size: 10px;
+	}
+
+	div.footer {
+	    margin-top: 0.5cm;
+	    display: block;
+	    position: running(footer);
+	    border-top: 1px solid black;
+
+	    text-align: center;
+	    font-size: 10px;
+	}
+
+	div.content {
+	    display: block;
+	    width: 18.5cm;
+	}
+
+	#pagenumber:before {
+	    content: counter(page);
+	}
+
+	#pagecount:before {
+    	content: counter(pages);
+	}
+
+    .Row {
+	    display: table;
+	    width: 100%;
+	}
+	.Column {
+	    display: table-cell;
+	    text-align: center;
+	    width: 33%;
+	}
+
+	table {
+		border: 1px solid black;
+		border-collapse: collapse;
+		width: 660px;
+		word-wrap: break-word;
+		font-size: 11px;
+	}
+
+	thead th {
+		border: 1px solid black;
+		background: gray;
+	}
+
+	tbody td {
+		border: 1px solid black;
+	}
+
+</style>
+</head>
+<body>
+
+<div class="header">
+    <!-- <p>This is the footer that will repeat on every page at bottom</p> -->
+    <div class="Row">
+        <div class="Column" ></div>
+        <div class="Column" >
+            Pagina <span id="pagenumber"></span> di <span id="pagecount"></span>
+        </div>
+        <div class="Column" style="text-align: right;">
+            <span th:text="${dataProduzione}"></span>
+        </div>
+    </div>
+</div>
+
+<div class="footer" >
+    <div class="Row">
+        <div class="Column" ></div>
+        <div class="Column" >
+            Pagina <span id="pagenumber"></span> di <span id="pagecount"></span>
+        </div>
+        <div class="Column" style="text-align: right;">
+            <span th:text="${dataProduzione}"></span>
+        </div>
+    </div>
+</div>
+
+<div class="content">
+
+    <h2 th:text="${titoloGantt}"></h2>
+    <h3 th:text="'Periodo di estrazione dal ' + ${dataInizioEstr} + ' al ' + ${dataFineEstr}"></h3>
+    <h3 th:text="'Elenco delle Attività ordinate per '+${descrizioneOrdinamento}"></h3>
+    <table>
+        <caption id="descrizione-tabella"></caption>
+        <thead>
+        <tr style="text-align:center;">
+            <th style="width: 20px;">#</th>
+            <th style="width: 110px;">PROGRESSIVO</th>
+            <th style="width: 170px;">DESCRIZIONE ATTIVITA'</th>
+            <th style="width: 50px;">STATO</th>
+            <th style="width: 80px;">DATA INIZIO</th>
+            <th style="width: 80px;">DATA FINE</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="attivita, iterStat: ${attivitaList}" style="text-align:center;">
+            <td th:text="${iterStat.index + 1}"></td>
+            <td th:text="${attivita.progressivo}"></td>
+            <td th:text="${attivita.descrizione}"></td>
+            <td th:text="${attivita.xtipoStatoAttivita.descrizione}" ></td>
+            <td th:text="${attivita.dataInizio.substring(8, 10) + '/' + attivita.dataInizio.substring(5, 7) + '/' + attivita.dataInizio.substring(0, 4) + ' ' + attivita.dataInizio.substring(11, 13) + ':' + attivita.dataInizio.substring(14, 16)}"></td>
+            <td th:text="${attivita.dataFine.substring(8, 10) + '/' + attivita.dataFine.substring(5, 7) + '/' + attivita.dataFine.substring(0, 4) + ' ' + attivita.dataFine.substring(11, 13) + ':' + attivita.dataFine.substring(14, 16)}"></td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

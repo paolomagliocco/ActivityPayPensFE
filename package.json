@@ -1,0 +1,43 @@
+{
+  "name": "activitypaypensfe",
+  "version": "1.0.0",
+  "description": "FrontEnd APP Microservice",
+  "main": "index.js",
+  "scripts": {
+    "test": "jest",
+    "build": "gulp"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://azuredevops.servizi.inps/PPGCA/GestioneProcessiPensioni/_git/ActivityPayPens_WA03810.FORK"
+  },
+  "keywords": [
+    "ActivityPayPens"
+  ],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": ""
+  },
+  "homepage": "",
+  "devDependencies": {
+    "del": "^7.1.0",
+    "gulp": "^4.0.2",
+    "gulp-concat": "^2.6.1",
+    "gulp-rename": "2.0.0",
+    "jest": "^29.7.0",
+    "jest-environment-jsdom": "^29.7.0",
+    "ts-jest": "^29.1.1"
+  },
+  "dependencies": {
+    "@popperjs/core": "^2.11.8",
+    "bootstrap-italia": "^1.6.4",
+    "chart.js": "^4.5.1",
+    "jquery": "^3.3.1",
+    "moment": "^2.30.1",
+    "moment-timezone": "^0.5.45",
+    "typeface-lora": "^1.1.13",
+    "typeface-roboto-mono": "^1.1.13",
+    "typeface-titillium-web": "^1.1.13"
+  }
+}

@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+		 xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<parent>
+		<groupId>it.inps</groupId>
+		<artifactId>ActivityPayPensFE</artifactId>
+		<version>0.0.1-SNAPSHOT</version>
+	</parent>
+	<artifactId>ActivityPayPensFEEar</artifactId>
+	<packaging>ear</packaging>
+
+	<properties>
+		<java.version>1.8</java.version>
+	</properties>
+
+	<dependencies>
+		<dependency>
+			<groupId>it.inps</groupId>
+			<artifactId>ActivityPayPensFEWeb</artifactId>
+			<version>0.0.1-SNAPSHOT</version>
+			<type>war</type>
+			<scope>compile</scope>
+		</dependency>
+		<dependency>
+			<groupId>it.inps</groupId>
+			<artifactId>ActivityPayPensFEWeb</artifactId>
+			<version>0.0.1-SNAPSHOT</version>
+			<type>pom</type>
+		</dependency>
+	</dependencies>
+
+	<build>
+		<finalName>${project.artifactId}</finalName>
+		<plugins>
+			<plugin>
+				<artifactId>maven-ear-plugin</artifactId>
+				<version>${version.maven.ear.plugin}</version>
+				<configuration>
+					<archive>
+						<manifest>
+							<addDefaultImplementationEntries>true</addDefaultImplementationEntries>
+						</manifest>
+						<manifestEntries>
+							<Logging-Profile>ActivityPayPensFE</Logging-Profile>
+							<Dependencies>it.inps.AMLib </Dependencies>  <!--aggiunto DG-->
+						</manifestEntries>
+					</archive>
+					<defaultLibBundleDir>lib</defaultLibBundleDir>
+					<finalName>ActivityPayPensFE</finalName>
+					<earSourceIncludes>**</earSourceIncludes>
+					<earSourceDirectory>${basedir}/EarContent</earSourceDirectory>
+					<outputDirectory>${project.parent.basedir}/ActivityPayPensFE</outputDirectory>
+					<generateApplicationXml>true</generateApplicationXml>
+					<version>7</version>
+					<modules>
+						<webModule>
+							<groupId>it.inps</groupId>
+							<artifactId>ActivityPayPensFEWeb</artifactId>
+							<contextRoot>/ActivityPayPensFE</contextRoot>
+							<uri>ActivityPayPensFEEar.war</uri>
+						</webModule>
+					</modules>
+				</configuration>
+			</plugin>
+			<plugin>
+				<artifactId>maven-clean-plugin</artifactId>
+				<version>${version.maven.clean.plugin}</version>
+				<configuration>
+					<filesets>
+						<fileset>
+							<directory>${project.parent.basedir}/ActivityPayPensFE/temp</directory>
+							<excludes>
+								<exclude>**/*.war</exclude>
+							</excludes>
+						</fileset>
+						<fileset>
+							<directory>${project.parent.basedir}/ActivityPayPensFE/</directory>
+							<includes>
+								<include>**/*.ear</include>
+							</includes>
+							<excludes>
+								<exclude>**/*.properties</exclude>
+								<exclude>**/*.classpath</exclude>
+								<exclude>**/*.project</exclude>
+							</excludes>
+							<followSymlinks>false</followSymlinks>
+						</fileset>
+					</filesets>
+				</configuration>
+			</plugin>
+		</plugins>
+
+		<resources>
+			<resource>
+				<directory>${project.parent.basedir}/ActivityPayPensFE/</directory>
+				<includes>
+					<include>**/*.properties</include>
+				</includes>
+			</resource>
+		</resources>
+	</build>
+</project>

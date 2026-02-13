@@ -1,0 +1,17 @@
+logging-profile=ActivityPayPens
+logger=DEBUG
+logger1=it.inps.ActivityPayPens
+logger1-level=DEBUG
+logger1-use-parent-handlers=
+logger2=org.apache.cxf
+logger2-level=DEBUG
+logger2-level-use-parent-handlers=false
+logger3=org.apache.cxf.ext.logging
+logger3-level=DEBUG
+logger3-use-parent-handlers=
+logger4=org.springframework
+logger4-level=ERROR
+logger4-use-parent-handlers=
+logger5=org.apache.cxf.services
+logger5-level=INFO
+logger5-use-parent-handlers=

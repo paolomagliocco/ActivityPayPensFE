@@ -1,0 +1,187 @@
+/* inizio style globale */
+
+* {
+    font-size: 16px;
+    font-family: "Titillium Web", Geneva, Tahoma, sans-serif;
+    text-align: justify;
+    text-justify: inter-word;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+.divHeightScreen {
+    width: 100%;
+    min-height: 75vh;
+    margin: 0px;
+    word-break: break-word;
+}
+
+label {
+    overflow: auto!important;
+    text-overflow: unset!important;
+}
+
+.cursorPointer {
+    cursor: pointer;
+}
+
+.cursorNotAllowed {
+    cursor: not-allowed;
+}
+
+.cursorAuto {
+    cursor: auto;
+}
+
+.cursorNone {
+    cursor: none;
+}
+
+@media (max-width: 1024px) {
+    table {
+        display: block;
+        max-width: fit-content;
+        margin: 0 auto;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+}
+
+th {
+    word-break: break-word!important;
+    color: black!important;
+    text-transform: uppercase!important;
+    text-align: center !important;
+    vertical-align: middle!important;
+    cursor: pointer;
+}
+
+td {
+    word-break: break-word!important;
+    color: black!important;
+    text-transform: uppercase!important;
+    text-align: center !important;
+    vertical-align: middle!important;
+}
+
+.validationErrorIcon {
+    border-color: #a94442;
+    background: url("assets/images/check-error.svg");
+}
+
+.validationOkIcon {
+    border-color: #00cc22;
+    background: url("assets/images/check-ok.svg");
+}
+
+.validationOk {
+    color: #00cc22!important;
+    font-weight: bold!important;
+}
+
+.doubleArrowIconFormat {
+    margin-left: -25px;
+}
+
+.icon-color-danger {
+    fill: red!important;
+}
+
+.icon-color-warning {
+    fill: yellowgreen!important;
+}
+
+.icon-color-success {
+    fill: green!important;
+}
+
+.icon-color-white {
+    fill: white!important;
+}
+
+.icon-color-primary {
+    fill: #06c!important;
+}
+
+.borderBottomSelect {
+    border-bottom: 1px solid black;
+}
+
+.overflowAuto {
+    overflow-x: auto;
+    overflow-y: auto;
+}
+
+.marginAuto {
+    margin-top: auto!important;
+    margin-bottom: auto!important;
+}
+
+.paddingAuto {
+    padding-top: auto!important;
+    padding-bottom: auto!important;
+}
+
+.asterisco {
+    color: red;
+}
+
+.noSottolineato {
+    text-decoration: none;
+}
+
+.sottolineato {
+    text-decoration: underline!important;
+}
+
+.textareaCustomResponseService {
+    white-space: pre;
+}
+
+.imgResponsive {
+        width: 100%;
+        height: auto;
+}
+
+textarea {
+        border: 1px solid black!important;
+}
+
+.zIndezMenoUno{
+ z-index: -1;
+}
+
+/*serve per far comparire sulla stessa riga un numero di elementi con la stessa dimensione ed altezza - INIZIO
+//bisogna prima mettere un div con la class d-block e dentro i div con questa classe sectionBox-child*/
+.sectionBox-child {
+           position: relative;
+           display: flex;
+           flex-flow: column nowrap;
+           align-items: center;
+           flex: 1 1 100%;
+           overflow: hidden;
+           margin: 5px!important;
+           width: 100%;
+           padding: 25px;
+           text-align: center;
+      }
+/*serve per far comparire sulla stessa riga un numero di elementi con la stessa dimensione ed altezza - FINE*/
+
+.labelSelect {
+    font-size: 1rem!important;
+}
+
+/* serve per impedire la perdita dello scroll del modal principale alla chiusura di un modal secondario*/
+.modal { overflow-y: auto }
+
+/* leggenda colorazioni su gantt e timeline */
+#divLeggenda .customLegend {
+    margin-top: 20px;
+    border-color: #06c;
+    padding:20px 0 20px 0;
+}
+#divLeggenda .customFieldset {
+    font-size: 0.8rem;
+}
